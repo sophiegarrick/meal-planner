@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meal Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Meal Planner</h1>
+  <nav>
+    <button class="active" data-view="library">Meal Library</button>
+    <button data-view="planner">Weekly Planner</button>
+  </nav>
+  <div class="header-actions">
+    <button class="btn btn-outline" id="import-btn">Import</button>
+    <input type="file" id="import-input" accept=".json" style="display:none">
+    <button class="btn btn-outline" id="export-btn">Export</button>
+  </div>
+</header>
+
+<!-- ===================== LIBRARY VIEW ===================== -->
+<div class="view active" id="view-library">
+  <div class="library-toolbar">
+    <input type="text" class="search-box" id="lib-search" placeholder="Search meals...">
+    <div class="filter-chips" id="lib-filters">
+      <span class="chip" data-cat="easy-cook">Easy Cook</span>
+      <span class="chip" data-cat="big-cook">Big Cook</span>
+      <span class="chip" data-cat="comfort-food">Comfort Food</span>
+      <span class="chip" data-cat="healthy">Healthy</span>
+      <span class="chip" data-cat="quick-cook">Quick Cook</span>
+      <span class="chip" data-cat="sophie-only">Sophie Only</span>
+    </div>
+    <button class="btn btn-primary" id="add-meal-btn">+ Add Meal</button>
+  </div>
+  <div class="meal-grid" id="meal-grid"></div>
+</div>
+
+<!-- ===================== PLANNER VIEW ===================== -->
+<div class="view" id="view-planner">
+  <div class="planner-layout">
+    <div>
+      <div class="planner-header">
+        <div class="week-nav">
+          <button class="btn btn-ghost" id="week-prev">&#8592;</button>
+          <span class="week-label" id="week-label"></span>
+          <button class="btn btn-ghost" id="week-next">&#8594;</button>
+        </div>
+        <button class="btn btn-outline" id="week-today">This Week</button>
+      </div>
+      <div class="week-table-wrap">
+        <table class="week-table">
+          <thead><tr id="week-thead"></tr></thead>
+          <tbody id="week-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="stats-panel" id="stats-panel"></div>
+  </div>
+</div>
+
+<!-- ===================== MEAL PICKER MODAL ===================== -->
+<div class="modal-overlay" id="picker-modal">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h2 id="picker-title">Pick a meal</h2>
+      <button class="modal-close" id="picker-close">&times;</button>
+    </div>
+    <input type="text" class="picker-search" id="picker-search" placeholder="Search...">
+    <div class="picker-filters" id="picker-cat-filters"></div>
+    <div class="picker-list" id="picker-list"></div>
+  </div>
+</div>
+
+<!-- ===================== MEAL EDIT MODAL ===================== -->
+<div class="modal-overlay" id="meal-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="meal-modal-title">Add Meal</h2>
+      <button class="modal-close" id="meal-close">&times;</button>
+    </div>
+    <input type="hidden" id="meal-id">
+
+    <div class="form-group">
+      <label>Meal Name</label>
+      <input type="text" id="meal-name" placeholder="e.g. Butter Chicken with Rice">
+    </div>
+
+    <div class="form-group">
+      <label>Categories</label>
+      <div class="category-checkboxes">
+        <label class="cat-checkbox" data-cat="easy-cook"><input type="checkbox" id="cat-easy-cook">Easy Cook</label>
+        <label class="cat-checkbox" data-cat="big-cook"><input type="checkbox" id="cat-big-cook">Big Cook</label>
+        <label class="cat-checkbox" data-cat="comfort-food"><input type="checkbox" id="cat-comfort-food">Comfort Food</label>
+        <label class="cat-checkbox" data-cat="healthy"><input type="checkbox" id="cat-healthy">Healthy</label>
+        <label class="cat-checkbox" data-cat="quick-cook"><input type="checkbox" id="cat-quick-cook">Quick Cook</label>
+        <label class="cat-checkbox" data-cat="sophie-only"><input type="checkbox" id="cat-sophie-only">Sophie Only</label>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Chilli Level</label>
+        <select id="meal-chilli">
+          <option value="none">None</option>
+          <option value="mild">Mild</option>
+          <option value="medium">Medium</option>
+          <option value="hot">Hot</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Serves (portions)</label>
+        <select id="meal-servings">
+          <option value="1">1 — solo</option>
+          <option value="2" selected>2 — just tonight</option>
+          <option value="4">4 — +1 leftover meal</option>
+          <option value="6">6 — +2 leftover meals</option>
+          <option value="8">8 — +3 leftover meals</option>
+          <option value="10">10 — +4 leftover meals</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+        <input type="checkbox" id="meal-isnew"> Mark as new meal (trying for first time)
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label>Notes</label>
+      <textarea id="meal-notes" placeholder="Any notes about this meal..."></textarea>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="meal-delete-btn" style="margin-right:auto">Delete</button>
+      <button class="btn btn-outline" id="meal-cancel-btn">Cancel</button>
+      <button class="btn btn-primary" id="meal-save-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
